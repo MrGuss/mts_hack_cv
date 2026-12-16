@@ -1,0 +1,20 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+CV_Dataset
+/cvat/
+defects
+
+/data/
+/models/
+/artifacts/
+*.pt
+*.executed.ipynb
+.ipynb_checkpoints/

@@ -1,0 +1,37 @@
+training:
+  imgsz: 640
+  epochs: 50
+  batch: 16
+  optimizer: AdamW
+  lr0: 0.001
+  weight_decay: 0.0005
+  patience: 10
+  amp: true
+  deterministic: true
+  workers: 0
+augmentation:
+  hsv_h: 0.015
+  hsv_s: 0.3
+  hsv_v: 0.4
+  degrees: 15.0
+  translate: 0.1
+  scale: 0.3
+  shear: 3.0
+  perspective: 0.0005
+  fliplr: 0.5
+  flipud: 0
+  mosaic: 0.5
+  mixup: 0
+  close_mosaic: 10
+schedule:
+  screening_epochs: 15
+  trials: 4
+  trial_epochs: 15
+matrix:
+  E01: {model: yolo11n.pt}
+  E02: {model: yolo11n.pt, augment: true}
+  E03: {model: yolo11n.pt, augment: true, imgsz: 960}
+  E04: {model: yolo11n.pt, augment: true, tiled: true}
+  E05: {model: yolo11n.pt, augment: true, backgrounds: true}
+  E06: {model: yolo11s.pt, augment: true}
+  E15: {model: yolo11s.pt, augment: true, tiled: true, batch: 8}

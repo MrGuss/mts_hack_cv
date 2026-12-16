@@ -1,0 +1,67 @@
+seed: 42
+device: auto
+data:
+  raw_path: defects
+  backgrounds_path: data/backgrounds
+  processed_path: data/processed
+  cache_path: data/cache
+  confirmed_negatives: []
+  expected_size: [640, 640]
+classes:
+  names: [surface_damage, loose_screw, missing_screw, foreign_object, deformation, destruction, surface_crack]
+  mapping: [0, 0, 1, 2, 3, 4, null, null, 5, null, 6]
+inspection_priority:
+  surface_damage: medium
+  loose_screw: high
+  missing_screw: high
+  foreign_object: low
+  deformation: high
+  destruction: high
+  surface_crack: high
+grouping:
+  hash_distance: 8
+  temporal_seconds: 45
+  visual_similarity: 0.88
+split:
+  test_fraction: 0.15
+  cv_folds: 3
+execution:
+  reuse_cache: true
+  reuse_checkpoints: true
+  resume_interrupted: true
+  cpu_threads: 4
+  min_available_ram_gib: 5
+  min_free_vram_gib: 4
+  resource_wait_seconds: 900
+  demo_image: null
+  error_analysis_confidence_floor: 0.35
+  demo_confidence_floor: 0.35
+  demo_max_boxes: 8
+evaluation:
+  iou_threshold: 0.5
+  bootstrap_iterations: 1000
+  calibrate_confidence: true
+  per_class_thresholds: true
+  default_threshold: 0.25
+  min_support: 10
+  raw_confidence: 0.001
+  nms_iou: 0.4
+inference:
+  tiled_refine_iou: 0.45
+tiling:
+  size: 384
+  overlap: 0.25
+  include_full: false
+background:
+  model: models/sam_b.pt
+  min_box_coverage: 0.8
+  min_foreground_fraction: 0.03
+  max_foreground_fraction: 0.85
+  max_boundary_jump: 100
+robustness:
+  brightness: 0.18
+  contrast: 0.2
+  gamma: [75, 125]
+  perspective: [0.025, 0.055]
+  jpeg: [35, 55]
+  min_visibility: 0.85
