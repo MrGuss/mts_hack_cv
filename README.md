@@ -22,7 +22,12 @@
 
 ## Запуск
 
-Пайплайн запускается из корня репозитория в Python 3.12.
+Пайплайн запускается из корня репозитория в Python 3.12. После клонирования распакуйте архив defects.zip в `defects/`. Для этого понадобится установленный Git LFS.
+
+```sh
+git lfs pull --include="defects.zip"
+unzip defects.zip -d defects
+```
 
 ```sh
 uv sync --locked
